@@ -364,7 +364,8 @@ const handleSinglfile = (e) => {
   {/* Category */}
   <div className="row mt-3">
     <div className="col-6">
-     <select value={formfields.ProductCategory} name='ProductCategory' 
+     <select value={formfields.ProductCategory} required
+      name='ProductCategory' 
      onChange={handleChange} onClick={() => {GetSubCategory();}} class="form-select" aria-label="Default select example">
   <option selected>Select Category</option>
   {
@@ -377,6 +378,7 @@ const handleSinglfile = (e) => {
 
     <div className="col-6">
        <select value={formfields.ProductSubCategory} name='ProductSubCategory'
+       required
      onChange={handleChange} class="form-select" aria-label="Default select example">
   <option selected>Select Sub Category</option>
   {
@@ -392,6 +394,7 @@ const handleSinglfile = (e) => {
   <div className="row mt-3">
     <div className="col-6">
          <select value={formfields.ProductBrand} name='ProductBrand'
+         required
      onChange={handleChange} class="form-select" aria-label="Default select example">
   <option selected>Select Brands</option>
   {
