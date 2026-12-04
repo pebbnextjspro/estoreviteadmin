@@ -8,6 +8,23 @@ import { RxCross1 } from "react-icons/rx";
 import Button from '@mui/material/Button';
 import { HiH1 } from 'react-icons/hi2';
 import JoditEditor from 'jodit-react';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import Modal from '@mui/material/Modal';
+import CategoryList from '../Categories/CategoryList';
+
+const style = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: 400,
+  bgcolor: 'background.paper',
+  border: '2px solid #000',
+  boxShadow: 24,
+  p: 4,
+};
+
 
 
 
@@ -15,6 +32,10 @@ import JoditEditor from 'jodit-react';
 
 
 function ProductCreate() {
+
+  const [open, setOpen] = useState(false);
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
 
   const editor = useRef(null);
   // const config = useMemo(() => ({
@@ -139,7 +160,30 @@ const handleSinglfile = (e) => {
 
    const [formfields, setformfields] = useState({
   ProductName: '',
-  ProductDescription: '',
+  ProductDescription: `<h2 class="specs-title" style="box-sizing: border-box !important; margin: 
+  0px 0px 20px; padding: 0px; border: 0px solid; font-size: 36px; font-weight: bold; line-height:
+   1.2; color: rgb(51, 51, 51); font-family: Inter, sans-serif; letter-spacing: normal; font-style:
+    normal; font-variant-ligatures: normal; font-variant-caps: normal; orphans: 2; text-align: start; 
+    text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width:
+     0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: 
+     initial; text-decoration-style: initial; text-decoration-color: initial; -webkit-font-smoothing: 
+     antialiased; margin-block-start: 0px !important;">Specifications</h2><p style="box-sizing: 
+     border-box !important; margin: 0px 0px 1rem; padding: 0px; border: 0px solid; font-style:
+      normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; 
+      letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: 
+      none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal;
+       text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color:
+        initial; -webkit-font-smoothing: antialiased; font-size: 20px; color: rgb(51, 51, 51); 
+        font-family: Inter, sans-serif; background-color: rgb(255, 255, 255); margin-block-start:
+        0px !important;">Package Contains: 1 device, 1 charging cable, 1 user manual, warranty 
+        card</p><p style="box-sizing: border-box !important; margin: 0px 0px 1rem; padding: 0px;
+         border: 0px solid; color: rgb(0, 0, 0); font-style: normal; font-variant-ligatures: normal;
+          font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: 
+          start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width:
+           0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; 
+           text-decoration-color: initial; -webkit-font-smoothing: antialiased; font-family: Inter, 
+           sans-serif; font-size: 15px; background-color: rgb(255, 255, 255); margin-block-start:
+            0px !important;">Switch towards infinite possibilities with the Luna Smartwatch, styled through a cosmic full metal body with a 1.39” HD Display and IP67 Water Resistance. With a fully functioning AI Assistant, Luna keeps you connected at every moment. Strap into the future of smartwatches with Active Weather Forecasting, BT Calling, and sleek strap designs.</p><h2 style="box-sizing: border-box !important; margin: 0px 0px 0.5rem; padding: 0px; border: 0px solid; font-size: 30px !important; font-weight: 600; line-height: 1.2; color: rgb(0, 0, 0); font-family: Inter, sans-serif; letter-spacing: normal; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; -webkit-font-smoothing: antialiased; background-color: rgb(255, 255, 255);">Features of Luna:</h2><p style="box-sizing: border-box !important; margin: 0px 0px 1rem; padding: 0px; border: 0px solid; color: rgb(0, 0, 0); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; -webkit-font-smoothing: antialiased; font-family: Inter, sans-serif; font-size: 15px; background-color: rgb(255, 255, 255);">1.39” HD Display<br style="box-sizing: border-box !important; margin: 0px; padding: 0px; border: 0px solid; -webkit-font-smoothing: antialiased;">IP67 Water Resistance<br style="box-sizing: border-box !important; margin: 0px; padding: 0px; border: 0px solid; -webkit-font-smoothing: antialiased;">Active Weather Forecasting<br style="box-sizing: border-box !important; margin: 0px; padding: 0px; border: 0px solid; -webkit-font-smoothing: antialiased;">BT Calling<br style="box-sizing: border-box !important; margin: 0px; padding: 0px; border: 0px solid; -webkit-font-smoothing: antialiased;">Smart Notifications<br style="box-sizing: border-box !important; margin: 0px; padding: 0px; border: 0px solid; -webkit-font-smoothing: antialiased;">Active Health Suites<br style="box-sizing: border-box !important; margin: 0px; padding: 0px; border: 0px solid; -webkit-font-smoothing: antialiased;">Workout Modes</p><h2 style="box-sizing: border-box !important; margin: 0px 0px 0.5rem; padding: 0px; border: 0px solid; font-size: 30px !important; font-weight: 600; line-height: 1.2; color: rgb(0, 0, 0); font-family: Inter, sans-serif; letter-spacing: normal; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; -webkit-font-smoothing: antialiased; background-color: rgb(255, 255, 255);">Specifications of Luna:</h2><ul style="box-sizing: border-box !important; margin: 0px 0px 1rem; padding: 0px 0px 0px 2rem; border: 0px solid; list-style: none; color: rgb(0, 0, 0); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; -webkit-font-smoothing: antialiased; font-family: Inter, sans-serif; font-size: 15px; background-color: rgb(255, 255, 255);"><li style="box-sizing: border-box !important; margin: 0px; padding: 0px; border: 0px solid; -webkit-font-smoothing: antialiased;"><strong style="box-sizing: border-box !important; margin: 0px; padding: 0px; border: 0px solid; font-weight: bolder; -webkit-font-smoothing: antialiased;">Display</strong>: Full-color touch screen</li><li style="box-sizing: border-box !important; margin: 0px; padding: 0px; border: 0px solid; -webkit-font-smoothing: antialiased;"><strong style="box-sizing: border-box !important; margin: 0px; padding: 0px; border: 0px solid; font-weight: bolder; -webkit-font-smoothing: antialiased;">Health Tracking</strong>: Heart rate monitor, sleep analysis</li><li style="box-sizing: border-box !important; margin: 0px; padding: 0px; border: 0px solid; -webkit-font-smoothing: antialiased;"><strong style="box-sizing: border-box !important; margin: 0px; padding: 0px; border: 0px solid; font-weight: bolder; -webkit-font-smoothing: antialiased;">Activity Tracking</strong>: Steps, calories, various exercise modes</li><li style="box-sizing: border-box !important; margin: 0px; padding: 0px; border: 0px solid; -webkit-font-smoothing: antialiased;"><strong style="box-sizing: border-box !important; margin: 0px; padding: 0px; border: 0px solid; font-weight: bolder; -webkit-font-smoothing: antialiased;">Connectivity</strong>: Smart notifications for calls, texts, and social media</li><li style="box-sizing: border-box !important; margin: 0px; padding: 0px; border: 0px solid; -webkit-font-smoothing: antialiased;"><strong style="box-sizing: border-box !important; margin: 0px; padding: 0px; border: 0px solid; font-weight: bolder; -webkit-font-smoothing: antialiased;">Battery Life</strong>: Long-lasting, multi-day battery life on a single charge</li><li style="box-sizing: border-box !important; margin: 0px; padding: 0px; border: 0px solid; -webkit-font-smoothing: antialiased;"><strong style="box-sizing: border-box !important; margin: 0px; padding: 0px; border: 0px solid; font-weight: bolder; -webkit-font-smoothing: antialiased;">Customization</strong>: Multiple customizable watch faces</li></ul>`,
   ProductCategory: '',
   ProductSubCategory: '',
   ProductBrand: '',
@@ -148,7 +192,8 @@ const handleSinglfile = (e) => {
   ProductsInStock: '',
   ProductRating: '',
   ProductColor: 'Select Color',
-  ProductImages2: '',
+  ProductImages2: `Switch towards infinite possibilities with the Luna Smartwatch, styled through a cosmic full metal body with a 1.39” HD Display and IP67 Water Resistance. With a fully functioning AI Assistant, Luna keeps you connected at every moment.
+   Strap into the future of smartwatches with Active Weather Forecasting, BT Calling, and sleek strap designs.`,
   ProductImages4: '',
   IsFeatured: '',
   ProductWeight: '',
@@ -175,6 +220,35 @@ const handleSinglfile = (e) => {
     
   }
 
+  const handleUpdateCategory = () => {
+
+        GetCategory();
+
+  }
+
+  const handleCreateCategory = () => {
+
+    window.open('/categorylist' , '_blank')
+  }
+
+  const handleCreateBrand = () => {
+
+    window.open('/brandlist' , '_blank')
+  }
+
+    const handleCreatesubCategory = () => {
+
+      setformfields((prev) => ({
+        ...prev , ProductCategory: ''
+      }));
+
+  window.open('/subcategorylist' , '_blank')
+
+   
+
+  }
+
+
     useEffect(() => {
 
     GetCategory();
@@ -186,6 +260,8 @@ const handleSinglfile = (e) => {
 
 
     const handleChange = (e) => {
+
+    
 
         const value = e.target.value;
         const name = e.target.name;
@@ -303,6 +379,19 @@ const handleSinglfile = (e) => {
    
   return (
     <>  
+
+     <div>
+      <Button onClick={handleOpen}>Open modal</Button>
+      <Modal
+        open={open}
+        onClose={handleClose}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description"
+        className='modelcreatecat'
+      >
+       <CategoryList/>
+      </Modal>
+    </div>
     <div className='container-fluid'>
         <div className='row'>
             <div className='col-sm-12 col-md-12 col-lg-12'>
@@ -362,21 +451,34 @@ const handleSinglfile = (e) => {
   </div>
 
   {/* Category */}
-  <div className="row mt-3">
-    <div className="col-6">
+  <div className="row mt-3"
+  onClick={handleUpdateCategory}>
+    <div className="col-6 d-flex">
+   
      <select value={formfields.ProductCategory} required
       name='ProductCategory' 
      onChange={handleChange} onClick={() => {GetSubCategory();}} class="form-select" aria-label="Default select example">
   <option selected>Select Category</option>
   {
     listcategory?.length !== 0 && listcategory?.map((data) => (
-      <option value={data.id}>{data.CategoryName}</option>
+      <option onClick={() => {GetSubCategory();}}
+       value={data.id}>{data.CategoryName}</option>
     ))
   }
 </select>
+ <Button onClick={handleCreateCategory}
+  style={{backgroundColor: "black" , color: "white", textTransform: "capitalize"}}>
+      Create
+    </Button>
     </div>
 
-    <div className="col-6">
+    <div className="col-6 d-flex" 
+    onClick={() => {
+      if (!formfields.ProductCategory){
+        alert('Please Select First Category');
+        return
+      }
+    }}>
        <select value={formfields.ProductSubCategory} name='ProductSubCategory'
        required
      onChange={handleChange} class="form-select" aria-label="Default select example">
@@ -387,12 +489,17 @@ const handleSinglfile = (e) => {
     ))
   }
 </select>
+<Button onClick={handleCreatesubCategory}
+  style={{backgroundColor: "black" , color: "white", textTransform: "capitalize"}}>
+      Create
+    </Button>
     </div>
   </div>
 
   {/* Brand */}
   <div className="row mt-3">
-    <div className="col-6">
+    <div className="col-6 d-flex"
+    onClick={() => {GetBrands()}}>
          <select value={formfields.ProductBrand} name='ProductBrand'
          required
      onChange={handleChange} class="form-select" aria-label="Default select example">
@@ -403,6 +510,10 @@ const handleSinglfile = (e) => {
     ))
   }
 </select>
+<Button onClick={handleCreateBrand}
+  style={{backgroundColor: "black" , color: "white", textTransform: "capitalize"}}>
+      Create
+    </Button>
     </div>
 
      <div className="col-6">

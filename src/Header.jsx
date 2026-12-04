@@ -18,22 +18,22 @@ function Header() {
           <Link to="/">Products&nbsp; &nbsp;</Link>
         </li>
          <li class="nav-item">
-          <Link to="/categorylist">Categories &nbsp; &nbsp;</Link>
+          <Link to="/categorylist" target='_blank'>Categories &nbsp; &nbsp;</Link>
         </li>
          <li class="nav-item">
-          <Link to="/subcategorylist">SubCategory</Link>
+          <Link to="/subcategorylist" target='_blank'>SubCategory</Link>
         </li>
          <li class="nav-item ms-3">
-          <Link to="/navbarlist">NavBar</Link>
+          <Link to="/navbarlist" target='_blank'>NavBar</Link>
         </li>
          <li class="nav-item ms-3">
-          <Link to="/brandlist">Brands</Link>
+          <Link to="/brandlist" target='_blank'>Brands</Link>
         </li>
          <li class="nav-item ms-3">
-          <Link to="/banner">Banner</Link>
+          <Link to="/banner" target='_blank'>Banner</Link>
         </li>
          <li class="nav-item ms-3">
-          <Link to="/pos">POS</Link>
+          <Link to="/pos" target='_blank'>POS</Link>
         </li>
        
        
